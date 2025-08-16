@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KUKM Kabupaten Agam - Portal Resmi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'primary-orange': '#FF6B35',
+                        'secondary-orange': '#FF8A5B',
+                        'soft-white': '#FEFEFE',
+                        'dark-gray': '#2D2D2D',
+                        'light-gray': '#F8F9FA'
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.8s ease-out',
+                        'bounce-slow': 'bounce 2s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                        'float': 'float 3s ease-in-out infinite'
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        * {
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(50px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .hero-gradient {
+            background: linear-gradient(135deg, #2D2D2D 0%, #FF6B35 50%, #2D2D2D 100%);
+        }
+        
+        .card-hover {
+            transition: all 0.3s ease;
+        }
+        
+        .card-hover:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        }
+        
+        .nav-link {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 50%;
+            background-color: #FF6B35;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+        
+        .nav-link:hover::after,
+        .nav-link.active::after {
+            width: 100%;
+        }
+        
+        .section-hidden {
+            display: none;
+        }
+        
+        .animate-on-scroll {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s ease;
+        }
+        
+        .animate-on-scroll.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        .stats-counter {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #FF6B35;
+        }
+        
+        .notification-badge {
+            animation: pulse 2s infinite;
+        }
+        
+        .modal {
+            backdrop-filter: blur(10px);
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        /* Admin specific styles */
+        .admin-menu {
+            transition: all 0.3s ease;
+        }
+        .admin-menu:hover {
+            transform: translateX(5px);
+            color: #FF6B35;
+        }
+        .admin-table {
+            width: 100%;
+            border-collapse: separate;
+            border-spacing: 0 10px;
+        }
+        .admin-table th {
+            background-color: #F8F9FA;
+            padding: 12px;
+            text-align: left;
+        }
+        .admin-table td {
+            background-color: white;
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+        }
+        .badge {
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+        }
+        .badge-success {
+            background-color: #D1FAE5;
+            color: #065F46;
+        }
+        .badge-warning {
+            background-color: #FEF3C7;
+            color: #92400E;
+        }
+        .badge-danger {
+            background-color: #FEE2E2;
+            color: #991B1B;
+        }
+    </style>
+</head>
+<body class="bg-soft-white text-dark-gray">
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full bg-white/95 backdrop-blur-md shadow-lg z-50 transition-all duration-300" id="navbar">
+        <div class="container mx-auto px-4">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center space-x-3">
+                    <div class="w-10 h-10 bg-primary-orange rounded-lg flex items-center justify-center">
+                        <i class="fas fa-building text-white font-bold"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-xl font-bold text-dark-gray">KUKM</h1>
+                        <p class="text-xs text-gray-600">Kabupaten Agam</p>
+                    </div>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#" class="nav-link active text-dark-gray hover:text-primary-orange" onclick="showSection('home')">Home</a>
+                    <a href="#" class="nav-link text-dark-gray hover:text-primary-orange" onclick="showSection('lokasi')">Lokasi</a>
+                    <a href="#" class="nav-link text-dark-gray hover:text-primary-orange" onclick="showSection('produk')">Produk</a>
+                    <a href="#" class="nav-link text-dark-gray hover:text-primary-orange" onclick="showSection('pemberitahuan')">
+                        Pemberitahuan
+                        <span class="notification-badge ml-1 bg-red-500 text-white text-xs rounded-full px-2 py-1">3</span>
+                    </a>
+                    <a href="#" class="nav-link text-dark-gray hover:text-primary-orange" onclick="showSection('tutorial')">Tutorial</a>
+                    <a href="#" class="nav-link text-dark-gray hover:text-primary-orange" onclick="showSection('daftar-ukm')">Daftar UKM</a>
+                </div>
+                
+                <div class="md:hidden">
+                    <button id="mobile-menu-btn" class="text-dark-gray hover:text-primary-orange">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t">
+            <div class="px-4 py-2 space-y-2">
+                <a href="#" class="block py-2 text-dark-gray hover:text-primary-orange" onclick="showSection('home')">Home</a>
+                <a href="#" class="block py-2 text-dark-gray hover:text-primary-orange" onclick="showSection('lokasi')">Lokasi</a>
+                <a href="#" class="block py-2 text-dark-gray hover:text-primary-orange" onclick="showSection('produk')">Produk</a>
+                <a href="#" class="block py-2 text-dark-gray hover:text-primary-orange" onclick="showSection('pemberitahuan')">Pemberitahuan</a>
+                <a href="#" class="block py-2 text-dark-gray hover:text-primary-orange" onclick="showSection('tutorial')">Tutorial</a>
+                <a href="#" class="block py-2 text-dark-gray hover:text-primary-orange" onclick="showSection('daftar-ukm')">Daftar UKM</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Home Section -->
+    <section id="home" class="section">
+        <!-- Hero Section -->
+        <div class="hero-gradient min-h-screen flex items-center justify-center text-white relative overflow-hidden">
+            <div class="absolute inset-0 bg-black/30"></div>
+            <div class="container mx-auto px-4 relative z-10 text-center">
+                <div class="animate-fade-in">
+                    <h1 class="text-5xl md:text-7xl font-bold mb-6 animate-slide-up">
+                        KUKM
+                        <span class="text-primary-orange">Agam</span>
+                    </h1>
+                    <p class="text-xl md:text-2xl mb-8 animate-slide-up animation-delay-200">
+                        Portal Resmi Koperasi Usaha Kecil Menengah Kabupaten Agam
+                    </p>
+                    <div class="animate-slide-up animation-delay-400">
+                        <button class="bg-primary-orange hover:bg-secondary-orange text-white px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105 mr-4 mb-4">
+                            <i class="fas fa-rocket mr-2"></i>Mulai Eksplorasi
+                        </button>
+                        <button class="border-2 border-white text-white hover:bg-white hover:text-dark-gray px-8 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                            <i class="fas fa-play mr-2"></i>Tonton Video
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Floating Elements -->
+            <div class="absolute top-20 left-10 w-20 h-20 bg-primary-orange/20 rounded-full animate-float"></div>
+            <div class="absolute bottom-20 right-10 w-16 h-16 bg-white/20 rounded-full animate-bounce-slow"></div>
+            <div class="absolute top-1/2 right-20 w-12 h-12 bg-primary-orange/30 rounded-full animate-pulse-slow"></div>
+        </div>
+
+        <!-- Statistics Section -->
+        <div class="py-20 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div class="animate-on-scroll">
+                        <div class="stats-counter" data-target="150">0</div>
+                        <p class="text-gray-600 font-medium">UKM Terdaftar</p>
+                    </div>
+                    <div class="animate-on-scroll">
+                        <div class="stats-counter" data-target="25">0</div>
+                        <p class="text-gray-600 font-medium">Koperasi Aktif</p>
+                    </div>
+                    <div class="animate-on-scroll">
+                        <div class="stats-counter" data-target="500">0</div>
+                        <p class="text-gray-600 font-medium">Produk Unggulan</p>
+                    </div>
+                    <div class="animate-on-scroll">
+                        <div class="stats-counter" data-target="1000">0</div>
+                        <p class="text-gray-600 font-medium">Anggota Aktif</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Features Section -->
+        <div class="py-20 bg-light-gray">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16 animate-on-scroll">
+                    <h2 class="text-4xl font-bold mb-4">Layanan <span class="text-primary-orange">Unggulan</span></h2>
+                    <p class="text-xl text-gray-600">Berbagai layanan terbaik untuk mendukung perkembangan KUKM di Kabupaten Agam</p>
+                </div>
+                
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg animate-on-scroll">
+                        <div class="w-16 h-16 bg-primary-orange/10 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-handshake text-primary-orange text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Pembinaan UKM</h3>
+                        <p class="text-gray-600">Program pembinaan komprehensif untuk mengembangkan usaha kecil menengah di Kabupaten Agam</p>
+                    </div>
+                    
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg animate-on-scroll">
+                        <div class="w-16 h-16 bg-primary-orange/10 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-chart-line text-primary-orange text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Analisis Pasar</h3>
+                        <p class="text-gray-600">Layanan analisis pasar dan konsultasi bisnis untuk meningkatkan daya saing produk lokal</p>
+                    </div>
+                    
+                    <div class="card-hover bg-white p-8 rounded-2xl shadow-lg animate-on-scroll">
+                        <div class="w-16 h-16 bg-primary-orange/10 rounded-2xl flex items-center justify-center mb-6">
+                            <i class="fas fa-users text-primary-orange text-2xl"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-4">Networking</h3>
+                        <p class="text-gray-600">Platform networking untuk membangun kerjasama antar pelaku usaha dan koperasi</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Lokasi Section -->
+    <section id="lokasi" class="section section-hidden">
+        <div class="pt-20 pb-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Lokasi <span class="text-primary-orange">KUKM Agam</span></h2>
+                    <p class="text-xl text-gray-600">Temukan kantor dan titik layanan KUKM di seluruh Kabupaten Agam</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <div class="bg-light-gray p-8 rounded-2xl mb-8">
+                            <h3 class="text-2xl font-bold mb-4">Kantor Pusat KUKM</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <i class="fas fa-map-marker-alt text-primary-orange mr-4"></i>
+                                    <span>Jl. Bypass Lubuk Basung No. 123, Kabupaten Agam, Sumatera Barat</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-phone text-primary-orange mr-4"></i>
+                                    <span>+62 751 91234</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-envelope text-primary-orange mr-4"></i>
+                                    <span>info@kukmkabagam.go.id</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fas fa-clock text-primary-orange mr-4"></i>
+                                    <span>Senin - Jumat: 08:00 - 16:00 WIB</span>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-primary-orange/10 p-4 rounded-xl text-center">
+                                <i class="fas fa-building text-primary-orange text-2xl mb-2"></i>
+                                <h4 class="font-semibold">5 Kantor Cabang</h4>
+                            </div>
+                            <div class="bg-primary-orange/10 p-4 rounded-xl text-center">
+                                <i class="fas fa-users text-primary-orange text-2xl mb-2"></i>
+                                <h4 class="font-semibold">20+ Staff Ahli</h4>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="bg-gray-200 rounded-2xl h-96 flex items-center justify-center">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cb4fece6-1d18-4dff-8990-9214ed12ad7e.png" alt="Interactive map showing KUKM office locations in Kabupaten Agam with modern building facade and green landscaping" class="w-full h-full object-cover rounded-2xl"/>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Branch Offices -->
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-center mb-8">Kantor <span class="text-primary-orange">Cabang</span></h3>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white border rounded-xl p-6 card-hover">
+                            <h4 class="font-bold text-lg mb-2">Cabang Lubuk Basung</h4>
+                            <p class="text-gray-600 mb-3">Jl. Jendral Sudirman No. 45</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span>+62 751 91235</span>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-xl p-6 card-hover">
+                            <h4 class="font-bold text-lg mb-2">Cabang Tanjung Mutiara</h4>
+                            <p class="text-gray-600 mb-3">Jl. Raya Tanjung Mutiara No. 67</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span>+62 751 91236</span>
+                            </div>
+                        </div>
+                        <div class="bg-white border rounded-xl p-6 card-hover">
+                            <h4 class="font-bold text-lg mb-2">Cabang Banuhampu</h4>
+                            <p class="text-gray-600 mb-3">Jl. Lintas Sumatra No. 89</p>
+                            <div class="flex items-center text-sm text-gray-500">
+                                <i class="fas fa-phone mr-2"></i>
+                                <span>+62 751 91237</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Produk Section -->
+    <section id="produk" class="section section-hidden">
+        <div class="pt-20 pb-16 bg-light-gray">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Produk <span class="text-primary-orange">Unggulan</span></h2>
+                    <p class="text-xl text-gray-600">Temukan berbagai produk berkualitas dari UKM Kabupaten Agam</p>
+                </div>
+                
+                <!-- Filter Buttons -->
+                <div class="flex flex-wrap justify-center gap-4 mb-12">
+                    <button class="filter-btn active bg-primary-orange text-white px-6 py-2 rounded-full" data-filter="semua">Semua</button>
+                    <button class="filter-btn bg-white text-dark-gray px-6 py-2 rounded-full border" data-filter="makanan">Makanan</button>
+                    <button class="filter-btn bg-white text-dark-gray px-6 py-2 rounded-full border" data-filter="kerajinan">Kerajinan</button>
+                    <button class="filter-btn bg-white text-dark-gray px-6 py-2 rounded-full border" data-filter="fashion">Fashion</button>
+                    <button class="filter-btn bg-white text-dark-gray px-6 py-2 rounded-full border" data-filter="pertanian">Pertanian</button>
+                </div>
+                
+                <!-- Product Grid -->
+                <div class="grid md:grid-cols-3 lg:grid-cols-4 gap-8" id="product-grid">
+                    <!-- Makanan Products -->
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="makanan">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/633f2fb8-5621-429b-b110-941be1eea7ce.png" alt="Traditional Minangkabau rendang dish with rich spices and tender beef in elegant presentation" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Rendang Tradisional</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Bundo Kanduang</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 85.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="makanan">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3279f024-757b-432a-a885-58355c9a3519.png" alt="Crispy keripik balado with vibrant red chili coating and traditional packaging design" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Keripik Balado</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Sari Rasa</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 15.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Kerajinan Products -->
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="kerajinan">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/984448de-1448-40b1-80b8-695cfae509f6.png" alt="Intricate traditional Minangkabau wood carving with geometric patterns and cultural motifs" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Ukiran Kayu</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Karya Nagari</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 250.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="kerajinan">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/c4728273-133a-4f07-b6a4-cd133d2ebd1b.png" alt="Beautiful handwoven bamboo basket with traditional Indonesian patterns and natural brown color" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Anyaman Bambu</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Bambu Kreatif</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 45.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Fashion Products -->
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="fashion">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/4eee1acc-e12e-4705-9d32-0a1575c82666.png" alt="Elegant traditional Minangkabau songket fabric with gold thread patterns in rich colors" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Songket Minang</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Tenun Tradisional</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 180.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="fashion">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1e035715-fd7a-4770-90eb-cd07a62daaba.png" alt="Modern batik clothing with contemporary design and traditional Indonesian motifs in vibrant colors" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Batik Modern</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Mode Nusantara</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 125.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Pertanian Products -->
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="pertanian">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/377c766b-2d73-4da8-91e4-0595ce06459e.png" alt="Premium organic coffee beans from Agam highlands with rich brown color and professional packaging" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Kopi Organik</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Kopi Dataran Tinggi</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 55.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-card card-hover bg-white rounded-2xl overflow-hidden shadow-lg" data-category="pertanian">
+                        <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/48ad47ce-f408-4f3a-8105-86426a3ad115.png" alt="Fresh green vegetables and herbs from local organic farms displayed in wicker baskets" class="w-full h-48 object-cover"/>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-2">Sayuran Organik</h3>
+                            <p class="text-gray-600 text-sm mb-3">UKM Tani Sehat</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-primary-orange font-bold">Rp 25.000</span>
+                                <button class="bg-primary-orange text-white px-4 py-2 rounded-lg text-sm hover:bg-secondary-orange transition-colors">
+                                    <i class="fas fa-cart-plus mr-1"></i>Pesan
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pemberitahuan Section -->
+    <section id="pemberitahuan" class="section section-hidden">
+        <div class="pt-20 pb-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Pemberitahuan <span class="text-primary-orange">Terbaru</span></h2>
+                    <p class="text-xl text-gray-600">Informasi dan pengumuman penting untuk anggota KUKM</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Important Notice -->
+                    <div class="bg-red-50 border-l-4 border-red-500 p-6 rounded-r-xl card-hover">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-exclamation-triangle text-red-500 mr-3"></i>
+                            <span class="bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">PENTING</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">Perpanjangan Batas Waktu Pendaftaran</h3>
+                        <p class="text-gray-600 mb-4">Batas waktu pendaftaran UKM baru diperpanjang hingga 31 Desember 2024. Jangan lewatkan kesempatan ini!</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>25 November 2024</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Regular Notice -->
+                    <div class="bg-blue-50 border-l-4 border-blue-500 p-6 rounded-r-xl card-hover">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-info-circle text-blue-500 mr-3"></i>
+                            <span class="bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">INFO</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">Pelatihan Digital Marketing</h3>
+                        <p class="text-gray-600 mb-4">Workshop gratis tentang pemasaran digital akan diadakan pada 5 Desember 2024 di Aula KUKM Agam.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>20 November 2024</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Success Notice -->
+                    <div class="bg-green-50 border-l-4 border-green-500 p-6 rounded-r-xl card-hover">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-trophy text-green-500 mr-3"></i>
+                            <span class="bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">PRESTASI</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">Juara Lomba UKM Terbaik</h3>
+                        <p class="text-gray-600 mb-4">UKM Rendang Bundo Kanduang meraih juara 1 lomba UKM terbaik tingkat Provinsi Sumatera Barat.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>18 November 2024</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Event Notice -->
+                    <div class="bg-purple-50 border-l-4 border-purple-500 p-6 rounded-r-xl card-hover">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-calendar-alt text-purple-500 mr-3"></i>
+                            <span class="bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold">ACARA</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">Expo Produk KUKM 2024</h3>
+                        <p class="text-gray-600 mb-4">Pameran produk unggulan KUKM akan diselenggarakan tanggal 15-17 Desember 2024 di Lapangan Lubuk Basung.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>15 November 2024</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Financial Notice -->
+                    <div class="bg-yellow-50 border-l-4 border-yellow-500 p-6 rounded-r-xl card-hover">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-coins text-yellow-500 mr-3"></i>
+                            <span class="bg-yellow-500 text-white px-3 py-1 rounded-full text-xs font-semibold">BANTUAN</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">Program Bantuan Modal</h3>
+                        <p class="text-gray-600 mb-4">Dibuka program bantuan modal untuk UKM yang terdampak bencana alam. Pendaftaran mulai 1 Desember 2024.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>12 November 2024</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Training Notice -->
+                    <div class="bg-orange-50 border-l-4 border-orange-500 p-6 rounded-r-xl card-hover">
+                        <div class="flex items-center mb-4">
+                            <i class="fas fa-graduation-cap text-orange-500 mr-3"></i>
+                            <span class="bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold">PELATIHAN</span>
+                        </div>
+                        <h3 class="font-bold text-lg mb-3">Sertifikasi Halal Gratis</h3>
+                        <p class="text-gray-600 mb-4">Program sertifikasi halal gratis untuk produk makanan UKM. Daftar sekarang juga melalui aplikasi online.</p>
+                        <div class="flex items-center text-sm text-gray-500">
+                            <i class="fas fa-calendar mr-2"></i>
+                            <span>10 November 2024</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Load More Button -->
+                <div class="text-center mt-12">
+                    <button class="bg-primary-orange hover:bg-secondary-orange text-white px-8 py-3 rounded-full font-semibold transition-all duration-300 transform hover:scale-105">
+                        <i class="fas fa-plus mr-2"></i>Muat Lebih Banyak
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tutorial Section -->
+    <section id="tutorial" class="section section-hidden">
+        <div class="pt-20 pb-16 bg-light-gray">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Tutorial <span class="text-primary-orange">Bisnis</span></h2>
+                    <p class="text-xl text-gray-600">Panduan lengkap untuk mengembangkan usaha Anda</p>
+                </div>
+                
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Video Tutorial -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/1a16c190-e6b9-4e6c-9c83-d923f71a12af.png" alt="Video tutorial showing step-by-step business registration process with modern office background" class="w-full h-48 object-cover"/>
+                            <div class="absolute inset-0 bg-black/30 flex items-center justify-center">
+                                <button class="bg-white/90 rounded-full p-4 hover:bg-white transition-colors">
+                                    <i class="fas fa-play text-primary-orange text-2xl"></i>
+                                </button>
+                            </div>
+                            <span class="absolute top-4 left-4 bg-red-500 text-white px-3 py-1 rounded-full text-xs font-semibold">VIDEO</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-3">Cara Mendaftar UKM Baru</h3>
+                            <p class="text-gray-600 mb-4">Panduan lengkap proses pendaftaran UKM dari A sampai Z dalam 15 menit.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">15:30 menit</span>
+                                <button class="text-primary-orange hover:text-secondary-orange font-semibold">
+                                    Tonton <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- PDF Tutorial -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/fcb0d327-1641-4e98-a898-d2309b47cf21.png" alt="Professional document layout showing business plan template with charts and financial projections" class="w-full h-48 object-cover"/>
+                            <span class="absolute top-4 left-4 bg-blue-500 text-white px-3 py-1 rounded-full text-xs font-semibold">PDF</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-3">Template Business Plan</h3>
+                            <p class="text-gray-600 mb-4">Template lengkap untuk membuat rencana bisnis yang profesional dan efektif.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">25 halaman</span>
+                                <button class="text-primary-orange hover:text-secondary-orange font-semibold">
+                                    Download <i class="fas fa-download ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Interactive Tutorial -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/3a984ad2-daa5-4925-a389-bbc40c7302a9.png" alt="Interactive digital marketing dashboard showing social media analytics and engagement metrics" class="w-full h-48 object-cover"/>
+                            <span class="absolute top-4 left-4 bg-green-500 text-white px-3 py-1 rounded-full text-xs font-semibold">INTERAKTIF</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-3">Digital Marketing 101</h3>
+                            <p class="text-gray-600 mb-4">Tutorial interaktif tentang strategi pemasaran digital untuk meningkatkan penjualan.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">12 modul</span>
+                                <button class="text-primary-orange hover:text-secondary-orange font-semibold">
+                                    Mulai <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Step by Step Guide -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/9397e908-d8fc-4481-842d-f475e469869a.png" alt="Financial planning workspace with calculator, documents, and laptop showing accounting software" class="w-full h-48 object-cover"/>
+                            <span class="absolute top-4 left-4 bg-purple-500 text-white px-3 py-1 rounded-full text-xs font-semibold">PANDUAN</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-3">Manajemen Keuangan</h3>
+                            <p class="text-gray-600 mb-4">Langkah-langkah praktis mengelola keuangan usaha dengan benar dan efisien.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">8 langkah</span>
+                                <button class="text-primary-orange hover:text-secondary-orange font-semibold">
+                                    Baca <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Webinar -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/8478e89d-d272-43bf-ba4b-2b03b7e2535a.png" alt="Professional webinar setup with speaker presenting to online audience about business strategy" class="w-full h-48 object-cover"/>
+                            <span class="absolute top-4 left-4 bg-orange-500 text-white px-3 py-1 rounded-full text-xs font-semibold">WEBINAR</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-3">Strategi Ekspor Produk</h3>
+                            <p class="text-gray-600 mb-4">Webinar eksklusif dengan ahli ekspor tentang cara menembus pasar internasional.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">Live Session</span>
+                                <button class="text-primary-orange hover:text-secondary-orange font-semibold">
+                                    Daftar <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Case Study -->
+                    <div class="bg-white rounded-2xl overflow-hidden shadow-lg card-hover">
+                        <div class="relative">
+                            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/491c9bd9-dc6c-4594-af02-68e966272542.png" alt="Success story infographic showing business growth from small startup to successful enterprise" class="w-full h-48 object-cover"/>
+                            <span class="absolute top-4 left-4 bg-teal-500 text-white px-3 py-1 rounded-full text-xs font-semibold">STUDI KASUS</span>
+                        </div>
+                        <div class="p-6">
+                            <h3 class="font-bold text-lg mb-3">Kisah Sukses UKM</h3>
+                            <p class="text-gray-600 mb-4">Pelajari dari pengalaman UKM yang berhasil berkembang pesat dalam 2 tahun.</p>
+                            <div class="flex items-center justify-between">
+                                <span class="text-sm text-gray-500">5 kisah sukses</span>
+                                <button class="text-primary-orange hover:text-secondary-orange font-semibold">
+                                    Baca <i class="fas fa-arrow-right ml-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Tutorial Categories -->
+                <div class="mt-16">
+                    <h3 class="text-2xl font-bold text-center mb-8">Kategori <span class="text-primary-orange">Tutorial</span></h3>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                        <div class="bg-white p-6 rounded-xl text-center card-hover">
+                            <i class="fas fa-chart-line text-primary-orange text-3xl mb-4"></i>
+                            <h4 class="font-semibold">Manajemen</h4>
+                            <p class="text-sm text-gray-600 mt-2">15 Tutorial</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl text-center card-hover">
+                            <i class="fas fa-bullhorn text-primary-orange text-3xl mb-4"></i>
+                            <h4 class="font-semibold">Marketing</h4>
+                            <p class="text-sm text-gray-600 mt-2">22 Tutorial</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl text-center card-hover">
+                            <i class="fas fa-coins text-primary-orange text-3xl mb-4"></i>
+                            <h4 class="font-semibold">Keuangan</h4>
+                            <p class="text-sm text-gray-600 mt-2">18 Tutorial</p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl text-center card-hover">
+                            <i class="fas fa-globe text-primary-orange text-3xl mb-4"></i>
+                            <h4 class="font-semibold">Ekspor</h4>
+                            <p class="text-sm text-gray-600 mt-2">12 Tutorial</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Daftar UKM Section -->
+    <section id="daftar-ukm" class="section section-hidden">
+        <div class="pt-20 pb-16 bg-white">
+            <div class="container mx-auto px-4">
+                <div class="text-center mb-16">
+                    <h2 class="text-4xl font-bold mb-4">Daftar <span class="text-primary-orange">UKM</span></h2>
+                    <p class="text-xl text-gray-600">Bergabunglah dengan komunitas KUKM Kabupaten Agam</p>
+                </div>
+                
+                <div class="max-w-4xl mx-auto">
+                    <!-- Registration Steps -->
+                    <div class="grid md:grid-cols-4 gap-8 mb-16">
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary-orange text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">1</div>
+                            <h3 class="font-semibold mb-2">Isi Form</h3>
+                            <p class="text-gray-600 text-sm">Lengkapi formulir pendaftaran dengan data yang akurat</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary-orange text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">2</div>
+                            <h3 class="font-semibold mb-2">Upload Dokumen</h3>
+                            <p class="text-gray-600 text-sm">Unggah dokumen pendukung yang diperlukan</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary-orange text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">3</div>
+                            <h3 class="font-semibold mb-2">Verifikasi</h3>
+                            <p class="text-gray-600 text-sm">Tim kami akan memverifikasi data dan dokumen Anda</p>
+                        </div>
+                        <div class="text-center">
+                            <div class="w-16 h-16 bg-primary-orange text-white rounded-full flex items-center justify-center mx-auto mb-4 text-xl font-bold">4</div>
+                            <h3 class="font-semibold mb-2">Aktivasi</h3>
+                            <p class="text-gray-600 text-sm">Akun Anda akan diaktivasi dalam 3-5 hari kerja</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Registration Form -->
+                    <div class="bg-light-gray p-8 rounded-2xl">
+                        <h3 class="text-2xl font-bold text-center mb-8">Formulir Pendaftaran UKM</h3>
+                        
+                        <form class="space-y-6">
+                            <!-- Personal Information -->
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Nama Lengkap *</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent" placeholder="Masukkan nama lengkap">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">NIK *</label>
+                                    <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent" placeholder="Nomor Induk Kependudukan">
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">Email *</label>
+                                    <input type="email" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent" placeholder="email@contoh.com">
+                                </div>
+                                <div>
+                                    <label class="block text-sm font-medium mb-2">No. Handphone *</label>
+                                    <input type="tel" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent" placeholder="08xxxxxxxxxx">
+                                </div>
+                            </div>
+                            
+                            <!-- Business Information -->
+                            <div class="border-t pt-6">
+                                <h4 class="text-lg font-semibold mb-4">Informasi Usaha</h4>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Nama Usaha *</label>
+                                        <input type="text" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent" placeholder="Nama usaha/brand">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Jenis Usaha *</label>
+                                        <select class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent">
+                                            <option value="">Pilih jenis usaha</option>
+                                            <option value="makanan">Makanan & Minuman</option>
+                                            <option value="fashion">Fashion & Tekstil</option>
+                                            <option value="kerajinan">Kerajinan Tangan</option>
+                                            <option value="pertanian">Pertanian & Perkebunan</option>
+                                            <option value="jasa">Jasa</option>
+                                            <option value="lainnya">Lainnya</option>
+                                        </select>
+                                    </div>
+                                </div>
+                                
+                                <div class="mt-6">
+                                    <label class="block text-sm font-medium mb-2">Alamat Usaha *</label>
+                                    <textarea class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent h-24" placeholder="Alamat lengkap usaha"></textarea>
+                                </div>
+                                
+                                <div class="grid md:grid-cols-2 gap-6 mt-6">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Modal Awal (Rp)</label>
+                                        <input type="number" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent" placeholder="0">
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">Jumlah Karyawan</label>
+                                        <input type="number" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-primary-orange focus:border-transparent" placeholder="0">
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Document Upload -->
+                            <div class="border-t pt-6">
+                                <h4 class="text-lg font-semibold mb-4">Upload Dokumen</h4>
+                                
+                                <div class="grid md:grid-cols-2 gap-6">
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">KTP *</label>
+                                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                                            <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl mb-2"></i>
+                                            <p class="text-gray-600">Klik untuk upload KTP</p>
+                                            <input type="file" class="hidden" accept=".jpg,.jpeg,.png,.pdf">
+                                        </div>
+                                    </div>
+                                    <div>
+                                        <label class="block text-sm font-medium mb-2">NPWP (Opsional)</label>
+                                        <div class="border-2 border-dashed border-gray-300 rounded-lg p-6 text-center">
+                                            <i class="fas fa-cloud-upload-alt text-gray-400 text-2xl mb-2"></i>
+                                            <p class="text-gray-600">Klik untuk upload NPWP</p>
+                                            <input type="file" class="hidden" accept=".jpg,.jpeg,.png,.pdf">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Agreement -->
+                            <div class="border-t pt-6">
+                                <label class="flex items-start space-x-3">
+                                    <input type="checkbox" class="mt-1 text-primary-orange focus:ring-primary-orange border-gray-300 rounded">
+                                    <span class="text-sm text-gray-600">
+                                        Saya menyetujui <a href="#" class="text-primary-orange hover:underline">syarat dan ketentuan</a> 
+                                        serta <a href="#" class="text-primary-orange hover:underline">kebijakan privasi</a> 
+                                        yang berlaku di KUKM Kabupaten Agam.
+                                    </span>
+                                </label>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="text-center pt-6">
+                                <button type="submit" class="bg-primary-orange hover:bg-secondary-orange text-white px-12 py-4 rounded-full text-lg font-semibold transition-all duration-300 transform hover:scale-105">
+                                    <i class="fas fa-paper-plane mr-2"></i>Daftar Sekarang
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <!-- Benefits -->
+                    <div class="mt-16">
+                        <h3 class="text-2xl font-bold text-center mb-8">Keuntungan <span class="text-primary-orange">Bergabung</span></h3>
+                        <div class="grid md:grid-cols-3 gap-8">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-primary-orange/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-users text-primary-orange text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold mb-2">Networking Luas</h4>
+                                <p class="text-gray-600 text-sm">Terhubung dengan sesama pelaku usaha dan mitra bisnis potensial</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-primary-orange/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-graduation-cap text-primary-orange text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold mb-2">Pelatihan Gratis</h4>
+                                <p class="text-gray-600 text-sm">Akses ke berbagai workshop dan pelatihan bisnis secara gratis</p>
+                            </div>
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-primary-orange/10 rounded-2xl flex items-center justify-center mx-auto mb-4">
+                                    <i class="fas fa-hand-holding-usd text-primary-orange text-2xl"></i>
+                                </div>
+                                <h4 class="font-semibold mb-2">Bantuan Modal</h4>
+                                <p class="text-gray-600 text-sm">Kesempatan mendapatkan bantuan modal dan program pemerintah</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-dark-gray text-white">
+        <div class="container mx-auto px-4 py-16">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-3 mb-6">
+                        <div class="w-10 h-10 bg-primary-orange rounded-lg flex items-center justify-center">
+                            <i class="fas fa-building text-white font-bold"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-xl font-bold">KUKM Agam</h3>
+                            <p class="text-sm text-gray-400">Kabupaten Agam</p>
+                        </div>
+                    </div>
+                    <p class="text-gray-400 mb-4">Portal resmi Koperasi Usaha Kecil Menengah Kabupaten Agam untuk mendukung perkembangan ekonomi lokal.</p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-primary-orange rounded-full flex items-center justify-center hover:bg-secondary-orange transition-colors">
+                            <i class="fab fa-facebook-f"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-orange rounded-full flex items-center justify-center hover:bg-secondary-orange transition-colors">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-orange rounded-full flex items-center justify-center hover:bg-secondary-orange transition-colors">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-primary-orange rounded-full flex items-center justify-center hover:bg-secondary-orange transition-colors">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Menu Utama</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors" onclick="showSection('home')">Home</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors" onclick="showSection('lokasi')">Lokasi</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors" onclick="showSection('produk')">Produk</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors" onclick="showSection('tutorial')">Tutorial</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors" onclick="showSection('daftar-ukm')">Daftar UKM</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Layanan</h4>
+                    <ul class="space-y-3">
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Pembinaan UKM</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Konsultasi Bisnis</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Bantuan Modal</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Pelatihan</a></li>
+                        <li><a href="#" class="text-gray-400 hover:text-primary-orange transition-colors">Sertifikasi</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h4 class="text-lg font-semibold mb-6">Kontak</h4>
+                    <div class="space-y-3">
+                        <div class="flex items-center">
+                            <i class="fas fa-map-marker-alt text-primary-orange mr-3"></i>
+                            <span class="text-gray-400 text-sm">Jl. Bypass Lubuk Basung No. 123, Kabupaten Agam</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-phone text-primary-orange mr-3"></i>
+                            <span class="text-gray-400 text-sm">+62 751 91234</span>
+                        </div>
+                        <div class="flex items-center">
+                            <i class="fas fa-envelope text-primary-orange mr-3"></i>
+                            <span class="text-gray-400 text-sm">info@kukmkabagam.go.id</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="border-t border-gray-700 mt-12 pt-8 text-center">
+                <p class="text-gray-400">&copy; 2024 KUKM Kabupaten Agam. Semua hak cipta dilindungi undang-undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scroll to Top Button -->
+    <button id="scroll-top" class="fixed bottom-8 right-8 bg-primary-orange text-white w-12 h-12 rounded-full shadow-lg hover:bg-secondary-orange transition-all duration-300 transform scale-0 opacity-0">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Navigation functionality
+        function showSection(sectionId) {
+            // Hide all sections
+            const sections = document.querySelectorAll('.section');
+            sections.forEach(section => {
+                section.classList.add('section-hidden');
+            });
+            
+            // Show selected section
+            document.getElementById(sectionId).classList.remove('section-hidden');
+            
+            // Update navigation active state
+            const navLinks = document.querySelectorAll('.nav-link');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+            });
+            
+            // Add active class to clicked nav link
+            event.target.classList.add('active');
+            
+            // Close mobile menu if open
+            document.getElementById('mobile-menu').classList.add('hidden');
+            
+            // Scroll to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
+            const mobileMenu = document.getElementById('mobile-menu');
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Product filter functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            const productCards = document.querySelectorAll('.product-card');
+
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const filter = this.getAttribute('data-filter');
+                    
+                    // Update active button
+                    filterButtons.forEach(btn => {
+                        btn.classList.remove('active', 'bg-primary-orange', 'text-white');
+                        btn.classList.add('bg-white', 'text-dark-gray');
+                    });
+                    this.classList.add('active', 'bg-primary-orange', 'text-white');
+                    this.classList.remove('bg-white', 'text-dark-gray');
+                    
+                    // Filter products
+                    productCards.forEach(card => {
+                        if (filter === 'semua' || card.getAttribute('data-category') === filter) {
+                            card.style.display = 'block';
+                            card.classList.add('animate-fade-in');
+                        } else {
+                            card.style.display = 'none';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Scroll animations
+        function animateOnScroll() {
+            const elements = document.querySelectorAll('.animate-on-scroll');
+            
+            elements.forEach(element => {
+                const elementTop = element.getBoundingClientRect().top;
+                const elementVisible = 150;
+                
+                if (elementTop < window.innerHeight - elementVisible) {
+                    element.classList.add('visible');
+                }
+            });
+        }
+
+        // Counter animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stats-counter');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const count = parseInt(counter.innerText);
+                const increment = target / 200;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(() => animateCounters(), 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+        // Scroll to top functionality
+        function handleScrollTop() {
+            const scrollTopBtn = document.getElementById('scroll-top');
+            
+            if (window.pageYOffset > 300) {
+                scrollTopBtn.classList.add('scale-100', 'opacity-100');
+                scrollTopBtn.classList.remove('scale-0', 'opacity-0');
+            } else {
+                scrollTopBtn.classList.add('scale-0', 'opacity-0');
+                scrollTopBtn.classList.remove('scale-100', 'opacity-100');
+            }
+        }
+
+        document.getElementById('scroll-top').addEventListener('click', function() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // Navbar scroll effect
+        function handleNavbarScroll() {
+            const navbar = document.getElementById('navbar');
+            
+            if (window.pageYOffset > 50) {
+                navbar.classList.add('bg-white', 'shadow-lg');
+                navbar.classList.remove('bg-white/95');
+            } else {
+                navbar.classList.add('bg-white/95');
+                navbar.classList.remove('bg-white', 'shadow-lg');
+            }
+        }
+
+        // Event listeners
+        window.addEventListener('scroll', function() {
+            animateOnScroll();
+            handleScrollTop();
+            handleNavbarScroll();
+        });
+
+        window.addEventListener('load', function() {
+            animateOnScroll();
+            
+            // Start counter animation when stats section is visible
+            const statsSection = document.querySelector('.stats-counter').closest('.container');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            observer.observe(statsSection);
+        });
+
+        // Form submission
+        document.querySelector('form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            // Simple form validation
+            const requiredFields = this.querySelectorAll('input[required], select[required]');
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    field.classList.add('border-red-500');
+                    isValid = false;
+                } else {
+                    field.classList.remove('border-red-500');
+                }
+            });
+            
+            if (isValid) {
+                alert('Pendaftaran berhasil dikirim! Tim kami akan menghubungi Anda dalam 2-3 hari kerja.');
+                this.reset();
+            } else {
+                alert('Mohon lengkapi semua field yang wajib diisi.');
+            }
+        });
+
+        // File upload simulation
+        document.querySelectorAll('input[type="file"]').forEach(input => {
+            input.addEventListener('change', function() {
+                const fileName = this.files[0]?.name;
+                if (fileName) {
+                    this.parentElement.querySelector('p').textContent = fileName;
+                    this.parentElement.classList.add('border-green-500', 'bg-green-50');
+                }
+            });
+        });
+
+        // Add click handlers for file upload areas
+        document.querySelectorAll('.border-dashed').forEach(area => {
+            area.addEventListener('click', function() {
+                this.querySelector('input[type="file"]').click();
+            });
+        });
+    </script>
+</body>
+</html>
